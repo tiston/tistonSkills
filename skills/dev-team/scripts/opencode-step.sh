@@ -40,6 +40,7 @@ TEAM=$(cd "$(dirname "$STEP")/.." && pwd)
 SLUG=$(basename "$TEAM" | tr -c 'A-Za-z0-9' '_' | sed 's/_*$//')
 NN=$(basename "$STEP" .md)
 ROLE=${OPENCODE_ROLE:-code}
+case "$ROLE" in code|qa) ;; *) echo "OPENCODE_ROLE inconnu : $ROLE"; exit 1 ;; esac
 REPORT="$TEAM/reports/$ROLE.md"
 MODEL_ID=${MODEL#*/}; MODEL_ID=${MODEL_ID%%#*}
 FOOTER_MARK='ctrl+p commands'   # pied de page du TUI ouvert
